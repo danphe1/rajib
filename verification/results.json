@@ -1,0 +1,600 @@
+[
+  {
+    "check": "agent-browser fallback note",
+    "passed": null,
+    "detail": "✗ Daemon process exited during startup with no error output. Re-run with --debug for more details.\n"
+  },
+  {
+    "check": "home",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 1440,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 1440,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 1024,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 1024,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 768,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 768,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 390,
+    "language": "ne",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "agendas",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "bills",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "media",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "stories",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "timeline",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "constituency",
+    "width": 390,
+    "language": "en",
+    "passed": true,
+    "overflow": false,
+    "brokenImages": [],
+    "overlay": false,
+    "inherited": false
+  },
+  {
+    "check": "home statistics and media tabs",
+    "passed": true
+  },
+  {
+    "check": "dropdown and page refresh",
+    "passed": true
+  },
+  {
+    "check": "story detail dialog",
+    "passed": true
+  },
+  {
+    "check": "agenda search",
+    "passed": true
+  },
+  {
+    "check": "mobile menu navigation",
+    "passed": true
+  },
+  {
+    "check": "timeline category and milestone navigation",
+    "passed": true
+  },
+  {
+    "check": "contact form downloads a local draft",
+    "passed": true
+  },
+  {
+    "check": "runtime errors",
+    "passed": true,
+    "errors": []
+  }
+]
