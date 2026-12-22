@@ -67,9 +67,8 @@ Use HTTPS. The admin sign-in cookie is sent only over HTTPS, except on `localhos
 `vercel.json` and `api/index.js` are included.
 
 1. In the Vercel project, open Storage and connect a Postgres database (for example Neon). It must set `DATABASE_URL`.
-2. Under Settings, Environment Variables, add `APP_SECRET`: 32 or more random characters, from `npm run secret`.
-3. Deploy. The first visit creates the tables and the starting content.
-4. Create your administrator from your computer: put the same `DATABASE_URL` in `.env`, then run `npm run admin:create`.
+2. Deploy. The first visit creates the tables, the starting content and a random signing secret. Set `APP_SECRET` only if you want to choose the secret yourself.
+3. Create your administrator from your computer: put the same `DATABASE_URL` in `.env`, then run `npm run admin:create`.
 
 `SITE_URL` defaults to the project's main Vercel address. Set it when you use your own domain. Uploads are limited to 4 MB, because Vercel limits the size of a request. Use separate databases for preview and production if you test with previews.
 
