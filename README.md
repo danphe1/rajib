@@ -74,12 +74,12 @@ Use HTTPS. The admin sign-in cookie is sent only over HTTPS, except on `localhos
 
 ### Hostinger
 
-For a Web or Cloud plan with Node.js hosting. No separate database is needed: the entry file `hostinger.cjs` keeps the built-in database in `~/rajib-khatry-data/db`, outside the site's folder, so a new deployment does not touch it.
+For a Web or Cloud plan with Node.js hosting. No separate database is needed: the entry file `hostinger.cjs` keeps the built-in database in `domains/<site address>/rajib-khatry-data/db`, next to `public_html` and the build folder, so a new deployment does not touch it. Deleting the website in hPanel deletes it too.
 
 1. Create a Node.js website with these settings: Node.js 22, app type `express`, build script `build`, entry file `hostinger.cjs`.
 2. Set the environment variable `SITE_URL` to the public address. Do not set `NODE_ENV`, because the build needs the development packages.
 3. Deploy. The first start creates the tables, the starting content and a random signing secret.
-4. Open `/admin`. While no account exists it asks for the setup code, which is in `~/rajib-khatry-data/setup-code.txt`. Read it in hPanel's File Manager. The code stops working after the first administrator is created.
+4. Open `/admin`. While no account exists it asks for the setup code, which is in `domains/<site address>/rajib-khatry-data/setup-code.txt`. Read it in hPanel's File Manager. The code stops working after the first administrator is created.
 
 Back up the whole `rajib-khatry-data` folder. It holds the content, uploads, accounts and messages. Never put it inside `public_html`. Only one server can use the built-in database at a time, and a restarted server waits for the old one to stop.
 

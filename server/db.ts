@@ -44,7 +44,7 @@ async function openLocal(dir: string): Promise<Db> {
   const { PGlite } = await import('@electric-sql/pglite');
   let unlock = () => {};
   if (dir !== 'memory://') {
-    fs.mkdirSync(dir, { recursive: true });
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
     unlock = await lockFolder(`${path.resolve(dir)}.lock`);
   }
   const lite = await PGlite.create(dir);

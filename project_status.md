@@ -40,7 +40,20 @@ Updated 27 December 2026. Vercel was never completed. The owner chose Hostinger 
 | Vercel entry file run as a local handler | pass |
 | `npm audit` | 0 known problems |
 
+## Hosting
+
+Live since 27 December 2026 on Hostinger at a temporary address: https://diverse-orchid-horse-10.hostingersite.com
+
+Checked there on 27 December 2026: all seven pages answer, all 10 images used by the content load, no console errors on the home page, sitemap, 404 page, contact form (refuses bad input, stores a good message), wrong login and wrong setup code refused, source files not downloadable, visitors counted separately for rate limits, data kept after a restart.
+
+Not checked there: signing in and editing as administrator (no account existed yet), a second deployment over live data, heavy traffic.
+
+One test message named "TEST (delete me)" is in the inbox.
+
 ## Pending: needs a person
+
+- **Create the administrator** at `/admin` with the setup code from the server. See README, Hostinger.
+- **Final domain**: point it to the Hostinger site, then change `SITE_URL`.
 
 - **Compare the figures once** with https://digital.parliament.gov.np/members/rajib-khatry. They were read through a page reader: House 56/71, committees 34/45, 7 speeches.
 - **Proofread the Nepali** by a native reader, mainly new texts in the constituency tabs and the admin-edited chat answers.
