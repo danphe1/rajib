@@ -11,7 +11,8 @@ const open = (section: string, id = '') => { window.location.hash = `/${section}
 export default function Admin() {
   const [user, setUser] = useState<User | null>();
   const [route, setRoute] = useState(readRoute);
-  const accept = (s: { user: User | null; csrf?: string }) => { setCsrf(s.csrf ?? ''); setUser(s.user ?? null); };
+  const [setup, setSetup] = useState(false);
+  const accept = (s: { user: User | null; csrf?: string; setup?: boolean }) => { setCsrf(s.csrf ?? ''); setSetup(!!s.setup); setUser(s.user ?? null); };
   useEffect(() => {
     document.title = 'Admin · Rajib Khatry';
     document.documentElement.lang = 'en';
@@ -30,7 +31,7 @@ export default function Admin() {
     return () => { window.removeEventListener('admin:signed-out', out); window.removeEventListener('hashchange', change); };
   }, []);
   if (user === undefined) return <p className="site-loading">Loading…</p>;
-  if (!user) return <Login onDone={accept} />;
+  if (!user) return setup ? <FirstAccount onDone={accept} /> : <Login onDone={accept} />;
 
   const { section, id } = route;
   const collection = COLLECTIONS.find((c) => c.key === section);
@@ -63,6 +64,18 @@ function Login({ onDone }: { onDone: (s: any) => void }) {
     setBusy(true); setError('');
     try { onDone(await api('POST', '/auth/login', { email: f.get('email'), password: f.get('password') })); } catch (x) { setError((x as Error).message); } finally { setBusy(false); }
   }}><h1>Sign in</h1><p>Rajib Khatry website administration</p><label>Email<input name="email" type="email" autoComplete="username" required autoFocus /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></form></main>;
+}
+
+function FirstAccount({ onDone }: { onDone: (s: any) => void }) {
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  return <main className="a-login"><form onSubmit={async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget));
+    if (f.password !== f.again) return setError('The two passwords are different.');
+    setBusy(true); setError('');
+    try { onDone(await api('POST', '/auth/first-account', f)); } catch (x) { setError((x as Error).message); } finally { setBusy(false); }
+  }}><h1>Create the administrator</h1><p>This site has no account yet. The setup code is in the file setup-code.txt on the server, next to the database.</p><label>Setup code<input name="code" autoComplete="off" required autoFocus /></label><label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="username" required /></label><label>Password, at least 12 characters<input name="password" type="password" autoComplete="new-password" minLength={12} required /></label><label>Password again<input name="again" type="password" autoComplete="new-password" required /></label>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>{busy ? 'Creating…' : 'Create administrator'}</button></form></main>;
 }
 
 function List({ collection: c }: { collection: (typeof COLLECTIONS)[number] }) {

@@ -5,6 +5,7 @@ import { Router } from 'express';
 import type { Role } from '../shared/types.ts';
 import type { Db, Queryable } from './db.ts';
 import { config, production } from './config.ts';
+import { checkCode, clearCode, codeActive, hasAccount } from './first-account.ts';
 import { audit, clearRateLimit, hmac, HttpError, rateLimit, uuidParam, wrap } from './http.ts';
 
 const scrypt = promisify(crypto.scrypt) as (p: string, s: Buffer, l: number, o: crypto.ScryptOptions) => Promise<Buffer>;
@@ -118,6 +119,27 @@ export function authRoutes(db: Db) {
   const r = Router();
   const session = (req: Request) => ({ user: req.user, csrf: csrfFor(req.sessionToken!) });
 
+  const signIn = async (req: Request, res: Response, user: User) => {
+    const token = crypto.randomBytes(32).toString('base64url');
+    await db.query('DELETE FROM sessions WHERE expires_at < now()');
+    await db.query('INSERT INTO sessions(token_hash, user_id, expires_at) VALUES ($1,$2, now() + make_interval(hours => $3))', [sha(token), user.id, SESSION_HOURS]);
+    res.cookie(COOKIE, token, { httpOnly: true, secure: production, sameSite: 'lax', path: '/', maxAge: SESSION_HOURS * 3_600_000 });
+    await audit(db, user, 'login');
+    req.user = { id: user.id, email: user.email, name: user.name, role: user.role };
+    req.sessionToken = token;
+  };
+
+  // Works only while the site has no account, and only with the code from the server's own disk.
+  r.post('/first-account', wrap(async (req, res) => {
+    await rateLimit(db, 'first-account', req.ip ?? '', 10, 900);
+    if (!checkCode(req.body?.code) || (await hasAccount(db))) throw new HttpError(403, 'The setup code is not correct, or an administrator already exists.');
+    const user = await createUser(db, { email: req.body?.email, name: req.body?.name, role: 'admin', password: req.body?.password });
+    clearCode();
+    await audit(db, user, 'account.created', user.email, 'first administrator, with the setup code');
+    await signIn(req, res, user);
+    res.status(201).json(session(req));
+  }));
+
   r.post('/login', wrap(async (req, res) => {
     const email = cleanEmail(req.body?.email);
     const password = typeof req.body?.password === 'string' ? req.body.password.slice(0, 200) : '';
@@ -131,17 +153,11 @@ export function authRoutes(db: Db) {
       throw new HttpError(401, 'The email or password is not correct.');
     }
     await clearRateLimit(db, 'login-account', email);
-    const token = crypto.randomBytes(32).toString('base64url');
-    await db.query('DELETE FROM sessions WHERE expires_at < now()');
-    await db.query('INSERT INTO sessions(token_hash, user_id, expires_at) VALUES ($1,$2, now() + make_interval(hours => $3))', [sha(token), row.id, SESSION_HOURS]);
-    res.cookie(COOKIE, token, { httpOnly: true, secure: production, sameSite: 'lax', path: '/', maxAge: SESSION_HOURS * 3_600_000 });
-    await audit(db, row as User, 'login');
-    req.user = { id: row.id, email: row.email, name: row.name, role: row.role };
-    req.sessionToken = token;
+    await signIn(req, res, row as User);
     res.json(session(req));
   }));
 
-  r.get('/me', wrap(async (req, res) => res.json(req.user ? session(req) : { user: null })));
+  r.get('/me', wrap(async (req, res) => res.json(req.user ? session(req) : { user: null, setup: codeActive() })));
 
   r.post('/logout', staff, wrap(async (req, res) => {
     await db.query('DELETE FROM sessions WHERE token_hash = $1', [sha(req.sessionToken!)]);

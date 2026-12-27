@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.ts';
+import { lockFolder } from './lock.ts';
 
 type Row = Record<string, any>;
 export type Queryable = { query<T extends Row = Row>(sql: string, params?: unknown[]): Promise<T[]> };
@@ -41,14 +42,18 @@ async function openPostgres(url: string): Promise<Db> {
 /** Embedded Postgres for local work, so nothing has to be installed. Same SQL as production. */
 async function openLocal(dir: string): Promise<Db> {
   const { PGlite } = await import('@electric-sql/pglite');
-  if (dir !== 'memory://') fs.mkdirSync(dir, { recursive: true });
+  let unlock = () => {};
+  if (dir !== 'memory://') {
+    fs.mkdirSync(dir, { recursive: true });
+    unlock = await lockFolder(`${path.resolve(dir)}.lock`);
+  }
   const lite = await PGlite.create(dir);
   return {
     kind: 'local',
     query: async (sql, params) => (await lite.query(sql, params as any[])).rows as any,
     exec: async (sql) => void (await lite.exec(sql)),
     tx: (fn) => lite.transaction((t) => fn({ query: async (sql, params) => (await t.query(sql, params as any[])).rows as any })) as any,
-    close: () => lite.close(),
+    close: () => lite.close().finally(unlock),
   };
 }
 

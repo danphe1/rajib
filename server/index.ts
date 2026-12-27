@@ -4,7 +4,9 @@ import type { RequestHandler } from 'express';
 import { createApp, type Pages } from './app.ts';
 import { config, production } from './config.ts';
 import { openDb, root } from './db.ts';
+import { firstAccountCode } from './first-account.ts';
 import { builtPages } from './pages.ts';
+import { prepare } from './setup.ts';
 
 async function devPages(): Promise<Pages> {
   const { createServer } = await import('vite');
@@ -16,6 +18,10 @@ async function devPages(): Promise<Pages> {
 }
 
 const db = await openDb();
+if (production) {
+  await prepare(db);
+  await firstAccountCode(db);
+}
 const app = createApp(db, production ? await builtPages() : await devPages());
 const server = app.listen(config.port, config.host, () => {
   console.log(`Site:  http://localhost:${config.port}\nAdmin: http://localhost:${config.port}/admin\nDatabase: ${db.kind === 'local' ? `local files in ${config.dataDir}` : 'DATABASE_URL'}`);

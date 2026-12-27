@@ -1,6 +1,6 @@
 # Project status
 
-Updated 22 December 2026. Nothing has been deployed.
+Updated 27 December 2026. Vercel was never completed. The owner chose Hostinger on 27 December 2026; see "Hosting" below.
 
 ## Implemented
 
@@ -27,7 +27,7 @@ Updated 22 December 2026. Nothing has been deployed.
 | Check | Result |
 |---|---|
 | Type check, production build | pass |
-| Automated tests (24) on the built-in database and on Postgres 16 | pass |
+| Automated tests (24) on the built-in database and on Postgres 16; 27 on the built-in database after the Hostinger change (27 December) | pass |
 | Tests cover | access refused to visitors and editors, request forgery, login limits, draft to publish, gallery order, version conflicts, bad uploads, approval of illustrations, cleanup, contact, chat failures, backup and restore |
 | Browser, 1440 and 390 pixels wide: seven pages load directly, no overflow, no broken images, no console errors | pass |
 | Compared with screenshots of the received site | same layout, apart from the changes listed here |
