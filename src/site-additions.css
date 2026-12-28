@@ -1,0 +1,46 @@
+/* Additions for maps, dialogs, chat states and links. The approved layout files stay as they were. */
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:#073b62;color:white;padding:10px 18px;border-radius:6px}.skip-link:focus{left:12px}
+main:focus{outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible,summary:focus-visible{outline:3px solid #039ed4;outline-offset:2px}
+.site-loading{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:40px 20px;color:#46536b}.site-loading h1{font-size:30px;font-weight:800;color:#061a3d}
+.preview-bar{position:sticky;top:0;z-index:60;background:#8a4b00;color:white;text-align:center;font-size:13px;font-weight:600;padding:7px}
+.verified-on{display:inline-block;font-size:12px;color:#66738a}
+.stats-checked{text-align:center;font-size:12px;color:#66738a;margin-top:14px}
+
+/* Links that look like the former buttons */
+.reference-menu .nav-link{display:flex;align-items:center;font-weight:700;font-size:16px;white-space:nowrap;color:var(--reference-navy);padding:12px 0}.reference-menu .nav-link:hover,.reference-menu .nav-link.active{color:var(--reference-blue)}
+[data-page="home"] .reference-menu .nav-link{font-size:15px}
+.nav-dropdown{z-index:5}.reference-menu>.nav-item:nth-child(6) .nav-dropdown{left:auto;right:-16px;min-width:250px}
+.reference-footer h2{font-size:19px;font-weight:700;color:var(--reference-navy);margin:0 0 22px}.footer-links a{display:block;font-size:15px;margin-bottom:14px}
+@media(min-width:1100px){html[lang=en] .reference-menu .nav-link{font-size:13px}}
+@media(max-width:1100px){.reference-menu .nav-link,[data-page="home"] .reference-menu .nav-link{font-size:13px}}
+@media(max-width:900px){.reference-menu .nav-link,[data-page="home"] .reference-menu .nav-link{font-size:16px;padding:13px}.reference-menu>.nav-item:nth-child(6) .nav-dropdown{right:auto;min-width:0}}
+
+/* Dialogs */
+.site-dialog{width:calc(100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #dff0fa;border-radius:16px;background:white;color:#0f172a;box-shadow:0 25px 60px #02113855;overflow:auto;overscroll-behavior:contain}.site-dialog::backdrop{background:#020617b8}.dialog-open{overflow:hidden}
+.site-dialog.max-w-2xl{max-width:42rem}.site-dialog.max-w-3xl{max-width:48rem}
+.story-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.story-images img{width:100%;border-radius:10px}.story-images figcaption{font-size:12px;color:#66738a;margin-top:6px}
+.site-dialog.image-dialog{max-width:1100px;padding:18px;text-align:center}.image-dialog img{max-width:100%;max-height:72vh;margin:0 auto}.image-dialog p{margin:14px 0;font-size:14px;color:#46536b}
+
+/* Constituency page */
+.constituency-intro h2.constituency-title{font-size:clamp(38px,4.5vw,64px);line-height:1.3;font-weight:750;letter-spacing:-1.5px;margin:0 0 22px}.constituency-title span{color:#069bc5}
+.ward-map{position:relative;display:block;width:100%;background:white;border:1px solid #dce4eb;border-radius:14px;overflow:hidden;cursor:zoom-in}.ward-map>svg{display:block;width:100%;height:340px;padding:14px}.ward-map-open{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-top:1px solid #edf0f5;color:#007ba6;font-size:14px}.ward-map:hover .ward-map-open{background:#f1f9fd}
+.municipality-card .ward-map{border:0;border-bottom:1px solid #edf0f5;border-radius:0}.municipality-card .ward-map>svg{height:260px}.municipality-card .ward-map-open{color:#007ba6;font-size:13px}.municipality-card .verified-on{margin-top:18px}.municipality-card .verified-on a{display:inline;margin:0;font-size:12px}.municipality-card p+p{margin-top:8px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:14px 0 0;font-size:12px;color:#46536b}.map-legend li{display:flex;align-items:center;gap:7px}.map-legend span{width:16px;height:12px;border-radius:3px;border:1px solid #073b6233}.map-legend .line{height:0;border:0;border-radius:0}.map-legend .municipal{border-top:3px solid #073b62}.map-legend .ward{border-top:2px solid #9db4c6}
+.ward-shape{cursor:pointer}.ward-shape:hover{filter:brightness(.93)}
+.constituency-gallery>button{display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;border-radius:12px}.constituency-gallery>button figure{height:100%}.constituency-gallery img.photo{object-fit:cover}
+.sector-content small a{color:#007ba6;text-decoration:underline}
+.site-dialog.map-dialog{max-width:1180px}.map-dialog header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #e5ebf2}.map-dialog h3{font-size:20px;font-weight:700;color:#061a3d}.map-dialog header button{padding:9px;border-radius:8px}
+.map-dialog-grid{display:grid;grid-template-columns:1fr 300px}.map-stage{position:relative;background:#f7fafc}.map-stage>svg{display:block;width:100%;height:min(66vh,640px);touch-action:none;cursor:grab}.map-stage>svg:active{cursor:grabbing}.map-zoom{position:absolute;right:14px;top:14px;display:grid;gap:7px}.map-zoom button{width:44px;height:44px;display:grid;place-items:center;background:white;border:1px solid #d5e0e9;border-radius:9px;color:#073b62;box-shadow:0 2px 8px #0001}
+.map-dialog aside{padding:20px;border-left:1px solid #e5ebf2;font-size:13px;color:#46536b}.map-dialog aside small{display:block;margin-top:12px;line-height:1.6;font-size:11.5px;color:#66738a}.map-selected{min-height:58px;background:#f0f8fd;border-radius:9px;padding:11px 13px;line-height:1.6}.map-selected strong{display:block;color:#061a3d}.map-wards{margin-top:14px}.map-wards h4{font-weight:700;color:#061a3d;margin-bottom:7px}.map-wards>div{display:flex;flex-wrap:wrap;gap:6px}.map-wards button{min-width:38px;height:38px;border:1px solid #c9dfeb;border-radius:8px;background:white;color:#073b62;font-weight:600}.map-wards button[aria-pressed=true]{background:#073b62;color:white}
+@media(max-width:800px){.map-dialog-grid{grid-template-columns:1fr}.map-stage>svg{height:46vh}.map-dialog aside{border-left:0;border-top:1px solid #e5ebf2}.ward-map>svg{height:280px}}
+
+/* Chat states */
+.chat-mode{display:block;margin-top:9px;font-size:10.5px;color:#66738a}.chat-links span{display:flex;flex-wrap:wrap;gap:4px 12px;width:100%}.chat-links button{text-align:left}
+.chat-retry,.chat-busy button{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:6px 11px;border:1px solid #b9dcea;border-radius:16px;background:white;color:#007da6;font-size:12px}.chat-busy button{margin:0 0 0 12px}
+@media(max-width:600px){.chat-panel{width:calc(100vw - 32px)}.chat-panel input{font-size:16px}}
+@media(forced-colors:active){.ward-shape{forced-color-adjust:none}}
+/* The global heading colour made these titles dark blue on dark blue. */
+.site-dialog h3.text-white{color:#fff}
+.site-dialog span.bg-sky-600:empty{visibility:hidden}
+.verified-on a{text-decoration:underline;text-underline-offset:3px}

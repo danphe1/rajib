@@ -1,0 +1,11 @@
+bhaktapur-2-wards.geojson: 9 wards of Madhyapur Thimi and 10 wards of Suryabinayak.
+
+Source: https://github.com/SaugatPdl/nepal-administrative-boundary-shapefiles
+The source calls the data open source but publishes no licence file, and says it is not for legal or official use.
+Ask its author for written permission or a licence before the public launch.
+
+Municipal outlines were compared with younginnovations/nepal-locallevel-map (MIT, licence in this folder).
+Overlap: Madhyapur Thimi 98.2%, Suryabinayak 98.9%. Positions can be off by about 200 metres.
+
+These are administrative ward and municipal boundaries. They are not the Election Commission's constituency map.
+`node scripts/build-maps.mjs` turns this file into src/lib/wards.json. It draws no shape that is not in the source.
