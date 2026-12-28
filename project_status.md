@@ -51,7 +51,7 @@ Checked with the administrator account on 27 December 2026: draft, image upload,
 
 Not checked there: publishing a new item to visitors, a second deployment over live data, heavy traffic, AI chat (no key set).
 
-Added on 28 December 2026: **Forgot password?** on the sign-in page. The code is written to `rajib-khatry-data/reset-code.txt` on the hosting account, works once and for one hour. Tested locally (automatic tests, and in a browser at 1300 and 375 pixels). Not yet on the live site.
+Added on 28 December 2026: **Forgot password?** on the sign-in page. The code is written to `rajib-khatry-data/reset-code.txt` on the hosting account, works once and for one hour. Tested locally (automatic tests, and in a browser at 1300 and 375 pixels). Live on Hostinger since the same day: creating a code and refusing a wrong one were checked there. A full reset was not, because it needs the administrator.
 
 ## Pending: needs a person
 
