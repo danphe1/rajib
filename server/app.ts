@@ -1,3 +1,4 @@
+import { siteAccess } from './access.ts';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { authRoutes, loadUser, sameOrigin, userRoutes } from './auth.ts';
 import { chatRoutes } from './chat.ts';
@@ -38,9 +39,13 @@ export function createApp(db: Db, pages: Pages) {
     res.set('Cache-Control', 'no-store').json({ ok: true, chat: chatConfigured() ? 'ai' : 'site', illustration: illustrationConfigured() ? 'service' : 'manual' });
   }));
 
+  const access = siteAccess(db);
+  app.use(loadUser(db), access.gate);
+
   const api = express.Router();
   api.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
-  api.use(sameOrigin, loadUser(db));
+  api.use(sameOrigin);
+  api.use('/site-access', access.enter);
   // Uploads read raw image bytes, so this route comes before the JSON parser.
   api.use('/admin/media', express.json({ limit: '50kb' }), mediaRoutes(db));
   api.use(express.json({ limit: '500kb' }));
@@ -50,11 +55,12 @@ export function createApp(db: Db, pages: Pages) {
   api.use('/auth', authRoutes(db));
   api.use('/admin/users', userRoutes(db));
   api.use('/admin/messages', inboxRoutes(db));
+  api.use('/admin/site-access', access.admin);
   api.use('/admin', contentRoutes(db));
   api.use((_req, _res, next) => next(new HttpError(404, 'Not found.')));
   app.use('/api', api);
 
-  app.get('/uploads/:id', loadUser(db), serveUpload(db));
+  app.get('/uploads/:id', serveUpload(db));
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(robots()));
   app.get('/sitemap.xml', wrap(async (_req, res) => {
     if (!config.siteUrl) throw new HttpError(404, 'Set SITE_URL to enable the sitemap.');

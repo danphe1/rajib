@@ -29,7 +29,7 @@ export async function hashPassword(password: string) {
   return `scrypt$${COST.N}$${salt.toString('base64')}$${key.toString('base64')}`;
 }
 
-async function checkPassword(password: string, stored: string) {
+export async function checkPassword(password: string, stored: string) {
   const [, n, salt, key] = stored.split('$');
   const expected = Buffer.from(key, 'base64');
   const actual = await scrypt(password.normalize('NFKC'), Buffer.from(salt, 'base64'), expected.length, { ...COST, N: Number(n) });
@@ -64,10 +64,10 @@ export async function createUser(db: Queryable, input: { email: unknown; name: u
 
 const sha = (s: string) => crypto.createHash('sha256').update(s).digest('hex');
 const csrfFor = (token: string) => hmac(`csrf:${token}`);
-const readCookie = (req: Request) => {
+export const readCookie = (req: Request, cookie = COOKIE) => {
   for (const part of (req.headers.cookie ?? '').split(';')) {
     const [name, ...rest] = part.trim().split('=');
-    if (name === COOKIE) return rest.join('=');
+    if (name === cookie) return rest.join('=');
   }
   return '';
 };

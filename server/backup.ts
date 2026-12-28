@@ -3,7 +3,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Db } from './db.ts';
 
 // Parents before children, so foreign keys hold during a restore. Sessions and rate limits are left out on purpose.
-const TABLES = ['users', 'entries', 'media', 'media_blobs', 'messages', 'audit_log'];
+const TABLES = ['users', 'entries', 'media', 'media_blobs', 'messages', 'audit_log', 'site_access'];
 
 /** A backup holds password hashes and private messages. Keep the file somewhere safe. */
 export async function exportBackup(db: Db, file: string) {
@@ -31,12 +31,13 @@ export async function restoreBackup(db: Db, file: string) {
     // Originals before their illustrated versions.
     tables.media.sort((a: any, b: any) => Number(!!a.illustration_of) - Number(!!b.illustration_of));
     for (const t of TABLES) {
-      for (const row of tables[t]) {
+      // Older backups do not have every table.
+      for (const row of tables[t] ?? []) {
         if (t === 'media_blobs') await q.query("INSERT INTO media_blobs(media_id, variant, mime, data) VALUES ($1,$2,$3, decode($4,'base64'))", [row.media_id, row.variant, row.mime, row.data]);
         else await q.query(`INSERT INTO ${t} SELECT * FROM jsonb_populate_record(NULL::${t}, $1::jsonb)`, [JSON.stringify(row)]);
       }
     }
     await q.query("SELECT setval(pg_get_serial_sequence('audit_log','id'), (SELECT COALESCE(max(id),0)+1 FROM audit_log), false)");
-    return TABLES.map((t) => `${tables[t].length} ${t}`).join(', ');
+    return TABLES.map((t) => `${tables[t]?.length ?? 0} ${t}`).join(', ');
   });
 }

@@ -41,7 +41,7 @@ export default function Admin() {
     <nav aria-label="Admin"><strong>Rajib Khatry · Admin</strong><p>{user.name}<br /><small>{user.role === 'admin' ? 'Administrator' : 'Editor'}</small></p>
       {link('messages', 'Messages')}<h2>Content</h2>{COLLECTIONS.map((c) => <span key={c.key}>{link(c.key, c.label)}</span>)}{link('media-library', 'Image library')}
       <h2>Settings</h2>{SETTINGS.map((s) => <span key={s.key}>{link('settings', s.label, s.key)}</span>)}
-      <h2>Account</h2>{link('password', 'Change password')}{user.role === 'admin' && <>{link('users', 'Accounts')}{link('activity', 'Activity log')}</>}
+      <h2>Account</h2>{link('password', 'Change password')}{user.role === 'admin' && <>{link('protection', 'Site protection')}{link('users', 'Accounts')}{link('activity', 'Activity log')}</>}
       <a href="/" target="_blank" rel="noreferrer">View site ↗</a><button onClick={() => api('POST', '/auth/logout', {}).then(() => setUser(null), () => setUser(null))}>Sign out</button></nav>
     <main id="main">
       {section === 'messages' && <Messages user={user} />}
@@ -49,6 +49,7 @@ export default function Admin() {
       {setting && <Editor key={setting.key} def={setting} id={setting.key} settings user={user} />}
       {section === 'media-library' && <><h1>Image library</h1><MediaLibrary user={user} /></>}
       {section === 'password' && <Password />}
+      {section === 'protection' && user.role === 'admin' && <Protection />}
       {section === 'users' && user.role === 'admin' && <Users me={user} />}
       {section === 'activity' && user.role === 'admin' && <Activity />}
     </main>
@@ -132,6 +133,27 @@ function Password() {
     if (f.get('next') !== f.get('again')) return setNote({ text: 'The two new passwords are different.', bad: true });
     try { await api('POST', '/auth/password', { current: f.get('current'), next: f.get('next') }); form.reset(); setNote({ text: 'Password changed. Other devices were signed out.' }); } catch (x) { setNote({ text: (x as Error).message, bad: true }); }
   }}><h1>Change password</h1><label>Current password<input name="current" type="password" autoComplete="current-password" required /></label><label>New password, at least 12 characters<input name="next" type="password" autoComplete="new-password" minLength={12} required /></label><label>New password again<input name="again" type="password" autoComplete="new-password" required /></label>{note && <p className={note.bad ? 'a-error' : 'a-note'} role="status">{note.text}</p>}<button className="a-primary">Change password</button></form>;
+}
+
+function Protection() {
+  const [state, setState] = useState<{ enabled: boolean; hasPassword: boolean }>();
+  const [note, setNote] = useState<{ text: string; bad?: boolean }>();
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { api('GET', '/admin/site-access').then(setState, (e) => setNote({ text: e.message, bad: true })); }, []);
+  const save = async (enabled: boolean, password?: string) => {
+    setBusy(true); setNote(undefined);
+    try {
+      setState(await api('PUT', '/admin/site-access', { enabled, password }));
+      setNote({ text: password ? `Password saved. Earlier trial visitors must enter the new one. Protection is ${enabled ? 'on' : 'off'}.` : enabled ? 'Protection is on. Visitors see the maintenance page.' : 'Protection is off. Everyone can see the site.' });
+      return true;
+    } catch (x) { setNote({ text: (x as Error).message, bad: true }); return false; } finally { setBusy(false); }
+  };
+  return <><h1>Site protection</h1><p>When this is on, visitors see a maintenance page. People with the trial password can enter it there and see the whole site for 7 days. Signed-in staff always see the site. Messages cannot be sent from the maintenance page.</p>
+    {note && <p className={note.bad ? 'a-error' : 'a-note'} role={note.bad ? 'alert' : 'status'}>{note.text}</p>}
+    {state && <><div className="a-field"><p>Now: <b className={`a-tag ${state.enabled ? 'draft' : 'published'}`}>{state.enabled ? 'On, maintenance page' : 'Off, site is public'}</b></p>
+      <div className="a-actions"><button className="a-primary" disabled={busy || (!state.enabled && !state.hasPassword)} onClick={() => save(!state.enabled)}>{state.enabled ? 'Turn protection off' : 'Turn protection on'}</button></div>{!state.hasPassword && <small>Set a trial password first.</small>}</div>
+    <form className="a-narrow" onSubmit={async (e) => { e.preventDefault(); const form = e.currentTarget; const on = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'on'; if (await save(on || state.enabled, String(new FormData(form).get('password')))) form.reset(); }}><h2>{state.hasPassword ? 'Change the trial password' : 'Set the trial password'}</h2><label>Trial password, at least 8 characters<input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={200} required /></label><small>Do not use your own admin password. You will share this one.</small>
+      <div className="a-actions">{!state.enabled && <button className="a-primary" value="on" disabled={busy}>Save and turn on</button>}<button value="save" disabled={busy}>Save password</button></div></form></>}</>;
 }
 
 function Users({ me }: { me: User }) {
