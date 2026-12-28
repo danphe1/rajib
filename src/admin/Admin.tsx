@@ -12,7 +12,8 @@ export default function Admin() {
   const [user, setUser] = useState<User | null>();
   const [route, setRoute] = useState(readRoute);
   const [setup, setSetup] = useState(false);
-  const accept = (s: { user: User | null; csrf?: string; setup?: boolean }) => { setCsrf(s.csrf ?? ''); setSetup(!!s.setup); setUser(s.user ?? null); };
+  const [reset, setReset] = useState(false);
+  const accept = (s: { user: User | null; csrf?: string; setup?: boolean; reset?: boolean }) => { setCsrf(s.csrf ?? ''); if (s.reset !== undefined) setReset(s.reset); setSetup(!!s.setup); setUser(s.user ?? null); };
   useEffect(() => {
     document.title = 'Admin · Rajib Khatry';
     document.documentElement.lang = 'en';
@@ -31,7 +32,7 @@ export default function Admin() {
     return () => { window.removeEventListener('admin:signed-out', out); window.removeEventListener('hashchange', change); };
   }, []);
   if (user === undefined) return <p className="site-loading">Loading…</p>;
-  if (!user) return setup ? <FirstAccount onDone={accept} /> : <Login onDone={accept} />;
+  if (!user) return setup ? <FirstAccount onDone={accept} /> : <Login onDone={accept} canReset={reset} />;
 
   const { section, id } = route;
   const collection = COLLECTIONS.find((c) => c.key === section);
@@ -56,15 +57,31 @@ export default function Admin() {
   </div>;
 }
 
-function Login({ onDone }: { onDone: (s: any) => void }) {
+function Login({ onDone, canReset }: { onDone: (s: any) => void; canReset: boolean }) {
+  const [forgot, setForgot] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  if (forgot) return <Reset onDone={onDone} onBack={() => setForgot(false)} />;
   return <main className="a-login"><form onSubmit={async (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     setBusy(true); setError('');
     try { onDone(await api('POST', '/auth/login', { email: f.get('email'), password: f.get('password') })); } catch (x) { setError((x as Error).message); } finally { setBusy(false); }
-  }}><h1>Sign in</h1><p>Rajib Khatry website administration</p><label>Email<input name="email" type="email" autoComplete="username" required autoFocus /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></form></main>;
+  }}><h1>Sign in</h1><p>Rajib Khatry website administration</p><label>Email<input name="email" type="email" autoComplete="username" required autoFocus /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>{canReset && <button type="button" onClick={() => setForgot(true)}>Forgot password?</button>}</form></main>;
+}
+
+function Reset({ onDone, onBack }: { onDone: (s: any) => void; onBack: () => void }) {
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [made, setMade] = useState(false);
+  const run = async (work: () => Promise<void>) => { setBusy(true); setError(''); try { await work(); } catch (x) { setError((x as Error).message); } finally { setBusy(false); } };
+  if (!made) return <main className="a-login"><form onSubmit={(e) => { e.preventDefault(); run(async () => { await api('POST', '/auth/reset-code', {}); setMade(true); }); }}><h1>Reset the password</h1><p>The site puts a reset code in a file on your hosting account. Only someone who can sign in to the hosting can read it.</p>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>Create reset code</button><button type="button" onClick={onBack}>Back to sign in</button></form></main>;
+  return <main className="a-login"><form onSubmit={(e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget));
+    if (f.password !== f.again) return setError('The two passwords are different.');
+    run(async () => onDone(await api('POST', '/auth/reset', f)));
+  }}><h1>Reset the password</h1><p>The code is ready for one hour. In the hosting File Manager, open the folder rajib-khatry-data, next to public_html, and then the file reset-code.txt.</p><label>Reset code<input name="code" autoComplete="off" required autoFocus /></label><label>Administrator email<input name="email" type="email" autoComplete="username" required /></label><label>New password, at least 12 characters<input name="password" type="password" autoComplete="new-password" minLength={12} required /></label><label>New password again<input name="again" type="password" autoComplete="new-password" required /></label>{error && <p className="a-error" role="alert">{error}</p>}<button className="a-primary" disabled={busy}>{busy ? 'Saving…' : 'Save and sign in'}</button><button type="button" onClick={onBack}>Back to sign in</button></form></main>;
 }
 
 function FirstAccount({ onDone }: { onDone: (s: any) => void }) {

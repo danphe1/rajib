@@ -54,6 +54,26 @@ test('the first administrator needs the code from the server, and it works once'
     const other = new Client(visitor.base, '10.0.0.9');
     assert.equal((await other.call('GET', '/api/auth/me')).body.setup, false);
     assert.equal((await other.call('POST', '/api/auth/first-account', { ...input, email: 'b@site.test', code })).status, 403);
+
+    const lost = new Client(visitor.base, '10.0.0.10');
+    const reset = { email: 'owner@site.test', password: 'a-new-long-password-7' };
+    const resetFile = path.join(dir, 'data', 'reset-code.txt');
+    assert.equal((await lost.call('POST', '/api/auth/reset', { ...reset, code: '' })).status, 403, 'no code exists yet');
+    assert.deepEqual((await lost.call('POST', '/api/auth/reset-code', {})).body, { ok: true });
+    const resetCode = fs.readFileSync(resetFile, 'utf8').trim();
+    await lost.call('POST', '/api/auth/reset-code', {});
+    assert.equal(fs.readFileSync(resetFile, 'utf8').trim(), resetCode, 'a working code is kept');
+    assert.equal((await lost.call('POST', '/api/auth/reset', { ...reset, code: 'wrong' })).status, 403);
+    assert.equal((await lost.call('POST', '/api/auth/reset', { ...reset, code: resetCode, email: 'nobody@site.test' })).status, 404);
+    const hourAgo = new Date(Date.now() - 61 * 60_000);
+    fs.utimesSync(resetFile, hourAgo, hourAgo);
+    assert.equal((await lost.call('POST', '/api/auth/reset', { ...reset, code: resetCode })).status, 403, 'old code');
+    fs.utimesSync(resetFile, new Date(), new Date());
+    assert.equal((await lost.call('POST', '/api/auth/reset', { ...reset, code: resetCode })).body.user.role, 'admin');
+    assert.equal(fs.existsSync(resetFile), false);
+    assert.equal((await visitor.call('GET', '/api/admin/users')).status, 401, 'earlier sessions end');
+    assert.equal((await other.login('owner@site.test')).status, 401);
+    assert.equal((await other.login('owner@site.test', reset.password)).status, 200);
   } finally {
     server.closeAllConnections();
     server.close();

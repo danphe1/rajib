@@ -29,8 +29,25 @@ export async function firstAccountCode(db: Db) {
   console.log(`No account exists yet. Open /admin and use the setup code in ${file()}`);
 }
 
-export function checkCode(sent: unknown) {
-  if (!code || typeof sent !== 'string') return false;
+const same = (sent: unknown, right: string) => {
+  if (!right || typeof sent !== 'string') return false;
   const digest = (s: string) => crypto.createHash('sha256').update(s).digest();
-  return crypto.timingSafeEqual(digest(sent.trim()), digest(code));
+  return crypto.timingSafeEqual(digest(sent.trim()), digest(right));
+};
+export const checkCode = (sent: unknown) => same(sent, code);
+
+const RESET_MINUTES = 60;
+const resetFile = () => path.join(path.dirname(path.resolve(config.dataDir)), 'reset-code.txt');
+const readReset = () => {
+  try { return Date.now() - fs.statSync(resetFile()).mtimeMs < RESET_MINUTES * 60_000 ? fs.readFileSync(resetFile(), 'utf8').trim() : ''; } catch { return ''; }
+};
+/** The file sits next to the built-in database, so a site on a separate Postgres has no such reset. */
+export const canReset = (db: Db) => db.kind === 'local' && config.dataDir !== 'memory://';
+/** Writes the code only to the server's disk. A code that still works is kept, so nobody can replace it from outside. */
+export function makeResetCode() {
+  if (readReset()) return;
+  fs.rmSync(resetFile(), { force: true });
+  fs.writeFileSync(resetFile(), `${crypto.randomBytes(18).toString('base64url')}\n`, { mode: 0o600 });
 }
+export const checkResetCode = (sent: unknown) => same(sent, readReset());
+export const clearResetCode = () => fs.rmSync(resetFile(), { force: true });

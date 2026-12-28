@@ -81,6 +81,8 @@ For a Web or Cloud plan with Node.js hosting. No separate database is needed: th
 3. Deploy. The first start creates the tables, the starting content and a random signing secret.
 4. Open `/admin`. While no account exists it asks for the setup code, which is in `domains/<site address>/rajib-khatry-data/setup-code.txt`. Read it in hPanel's File Manager. The code stops working after the first administrator is created.
 
+Forgotten administrator password: press **Forgot password?** on the sign-in page. The site writes a code to `rajib-khatry-data/reset-code.txt`, which works for one hour and once. This exists only with the built-in database.
+
 Back up the whole `rajib-khatry-data` folder. It holds the content, uploads, accounts and messages. Never put it inside `public_html`. Only one server can use the built-in database at a time, and a restarted server waits for the old one to stop.
 
 ## Daily use of the admin panel

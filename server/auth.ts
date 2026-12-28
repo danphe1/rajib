@@ -5,7 +5,7 @@ import { Router } from 'express';
 import type { Role } from '../shared/types.ts';
 import type { Db, Queryable } from './db.ts';
 import { config, production } from './config.ts';
-import { checkCode, clearCode, codeActive, hasAccount } from './first-account.ts';
+import { canReset, checkCode, checkResetCode, clearCode, clearResetCode, codeActive, hasAccount, makeResetCode } from './first-account.ts';
 import { audit, clearRateLimit, hmac, HttpError, rateLimit, uuidParam, wrap } from './http.ts';
 
 const scrypt = promisify(crypto.scrypt) as (p: string, s: Buffer, l: number, o: crypto.ScryptOptions) => Promise<Buffer>;
@@ -140,6 +140,33 @@ export function authRoutes(db: Db) {
     res.status(201).json(session(req));
   }));
 
+  // The answer never contains the code: it is only in a file that the owner of the hosting account can open.
+  r.post('/reset-code', wrap(async (req, res) => {
+    if (!canReset(db)) throw new HttpError(404, 'Not found.');
+    await rateLimit(db, 'reset-code', req.ip ?? '', 5, 3600);
+    makeResetCode();
+    res.json({ ok: true });
+  }));
+
+  r.post('/reset', wrap(async (req, res) => {
+    if (!canReset(db)) throw new HttpError(404, 'Not found.');
+    await rateLimit(db, 'reset', req.ip ?? '', 10, 900);
+    if (!checkResetCode(req.body?.code)) throw new HttpError(403, 'The reset code is not correct or is older than one hour.');
+    const email = cleanEmail(req.body?.email);
+    const hash = await hashPassword(checkNewPassword(req.body?.password));
+    const user = await db.tx(async (q) => {
+      const [row] = await q.query<User>("UPDATE users SET password_hash = $1 WHERE email = $2 AND active AND role = 'admin' RETURNING id, email, name, role", [hash, email]);
+      if (!row) throw new HttpError(404, 'There is no active administrator with this email.');
+      await q.query('DELETE FROM sessions WHERE user_id = $1', [row.id]);
+      await audit(q, row, 'account.password_reset', row.email, 'with the reset code');
+      return row;
+    });
+    clearResetCode();
+    await clearRateLimit(db, 'login-account', email);
+    await signIn(req, res, user);
+    res.json(session(req));
+  }));
+
   r.post('/login', wrap(async (req, res) => {
     const email = cleanEmail(req.body?.email);
     const password = typeof req.body?.password === 'string' ? req.body.password.slice(0, 200) : '';
@@ -157,7 +184,7 @@ export function authRoutes(db: Db) {
     res.json(session(req));
   }));
 
-  r.get('/me', wrap(async (req, res) => res.json(req.user ? session(req) : { user: null, setup: codeActive() })));
+  r.get('/me', wrap(async (req, res) => res.json(req.user ? session(req) : { user: null, setup: codeActive(), reset: canReset(db) })));
 
   r.post('/logout', staff, wrap(async (req, res) => {
     await db.query('DELETE FROM sessions WHERE token_hash = $1', [sha(req.sessionToken!)]);
