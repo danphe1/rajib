@@ -64,6 +64,8 @@ export type Collections = {
 export type SiteContent = {
   settings: Settings;
   collections: { [K in keyof Collections]: Item<Collections[K]>[] };
+  /** Set when only the home page is open and this visitor has not entered the trial password. */
+  locked?: boolean;
 };
 
 export type PageView = 'home' | 'agendas' | 'bills' | 'stories' | 'media' | 'timeline' | 'constituency';

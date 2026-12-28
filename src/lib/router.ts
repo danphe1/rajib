@@ -15,6 +15,11 @@ export const currentPage = (): PageView | null => {
   return PAGES.find((p) => pagePath(p) === path) ?? null;
 };
 
+let locked = false;
+export const setLocked = (value: boolean) => { locked = value; };
+/** Pages behind the trial password are asked from the server, which shows the password form. */
+export const askPassword = () => window.location.assign('/api/site-access');
+
 const EVENT = 'site:navigate';
 export const href = (page: PageView, params: Record<string, string> = {}, anchor = '') => {
   const search = new URLSearchParams(params);
@@ -23,6 +28,7 @@ export const href = (page: PageView, params: Record<string, string> = {}, anchor
 };
 
 export function navigate(url: string, options: { replace?: boolean; keepScroll?: boolean } = {}) {
+  if (locked && new URL(url, window.location.href).pathname !== '/') return window.location.assign(url);
   window.history[options.replace ? 'replaceState' : 'pushState'](null, '', url);
   window.dispatchEvent(new CustomEvent(EVENT));
   if (options.keepScroll) return;

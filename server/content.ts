@@ -24,6 +24,23 @@ export const publicContent = async (db: Queryable) =>
 export const previewContent = async (db: Queryable) =>
   assemble(await db.query("SELECT id, collection, slug, draft AS data FROM entries WHERE status <> 'archived' ORDER BY collection, position, created_at") as any);
 
+/** Only what the home page shows. The rest must not reach a visitor who has not entered the trial password. */
+export function homeOnly({ settings, collections: c }: SiteContent): SiteContent {
+  const nothing = { ne: '', en: '' };
+  const media = ['writing', 'parliament', 'news'].flatMap((tab) => c.media.filter((m) => m.homeTab === tab).slice(0, 3));
+  return {
+    locked: true,
+    settings: { ...settings, constituency: {} as SiteContent['settings']['constituency'] },
+    collections: {
+      agendas: c.agendas.filter((a) => a.featured).map((a) => ({ ...a, summary: nothing, details: { ne: [], en: [] } })),
+      records: c.records.filter((r) => r.type === 'responsibility').slice(0, 4).map((r) => ({ ...r, points: { ne: [], en: [] } })),
+      stories: c.stories.map((s) => ({ ...s, summary: nothing, body: nothing, images: s.images.filter((i) => i === (s.images.find((x) => x.main) ?? s.images[0])) })),
+      media: c.media.filter((m) => m.interview || media.includes(m)).map((m) => ({ ...m, body: nothing })),
+      timeline: [], municipalities: [], sectors: [], gallery: [], replies: [],
+    },
+  };
+}
+
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 const titleOf = (def: { titleField: string }, data: any) => {
   const t = data?.[def.titleField];

@@ -85,7 +85,7 @@ Back up the whole `rajib-khatry-data` folder. It holds the content, uploads, acc
 
 ## Daily use of the admin panel
 
-- **Site protection** (administrators) shows visitors a maintenance page. People with the trial password can enter it there and see the site for 7 days. A new password ends earlier trial views. Search engines are asked not to list the site while it is on.
+- **Site protection** (administrators) leaves only the home page open to everyone. Every other page and the chat ask for the trial password, which opens the site for 7 days. A new password ends earlier trial views. Pictures can still be opened by someone who knows their exact address.
 - **Save draft** keeps your work private. **Preview** opens the real page with drafts. **Publish** makes it public. **Unpublish** and **Archive** take it off the site.
 - Editors manage content, images and messages. Administrators also manage accounts, delete items and read the activity log.
 - Every item needs Nepali and English text, a source address and the date you checked the source.

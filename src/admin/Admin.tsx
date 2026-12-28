@@ -144,13 +144,13 @@ function Protection() {
     setBusy(true); setNote(undefined);
     try {
       setState(await api('PUT', '/admin/site-access', { enabled, password }));
-      setNote({ text: password ? `Password saved. Earlier trial visitors must enter the new one. Protection is ${enabled ? 'on' : 'off'}.` : enabled ? 'Protection is on. Visitors see the maintenance page.' : 'Protection is off. Everyone can see the site.' });
+      setNote({ text: password ? `Password saved. Earlier trial visitors must enter the new one. Protection is ${enabled ? 'on' : 'off'}.` : enabled ? 'Protection is on. Only the home page is open without the password.' : 'Protection is off. Everyone can see the site.' });
       return true;
     } catch (x) { setNote({ text: (x as Error).message, bad: true }); return false; } finally { setBusy(false); }
   };
-  return <><h1>Site protection</h1><p>When this is on, visitors see a maintenance page. People with the trial password can enter it there and see the whole site for 7 days. Signed-in staff always see the site. Messages cannot be sent from the maintenance page.</p>
+  return <><h1>Site protection</h1><p>When this is on, everyone can see the home page and send a message from it. Every other page and the chat ask for the trial password. After entering it, a person sees the whole site for 7 days. Signed-in staff always see everything.</p>
     {note && <p className={note.bad ? 'a-error' : 'a-note'} role={note.bad ? 'alert' : 'status'}>{note.text}</p>}
-    {state && <><div className="a-field"><p>Now: <b className={`a-tag ${state.enabled ? 'draft' : 'published'}`}>{state.enabled ? 'On, maintenance page' : 'Off, site is public'}</b></p>
+    {state && <><div className="a-field"><p>Now: <b className={`a-tag ${state.enabled ? 'draft' : 'published'}`}>{state.enabled ? 'On, only the home page is open' : 'Off, site is public'}</b></p>
       <div className="a-actions"><button className="a-primary" disabled={busy || (!state.enabled && !state.hasPassword)} onClick={() => save(!state.enabled)}>{state.enabled ? 'Turn protection off' : 'Turn protection on'}</button></div>{!state.hasPassword && <small>Set a trial password first.</small>}</div>
     <form className="a-narrow" onSubmit={async (e) => { e.preventDefault(); const form = e.currentTarget; const on = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'on'; if (await save(on || state.enabled, String(new FormData(form).get('password')))) form.reset(); }}><h2>{state.hasPassword ? 'Change the trial password' : 'Set the trial password'}</h2><label>Trial password, at least 8 characters<input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={200} required /></label><small>Do not use your own admin password. You will share this one.</small>
       <div className="a-actions">{!state.enabled && <button className="a-primary" value="on" disabled={busy}>Save and turn on</button>}<button value="save" disabled={busy}>Save password</button></div></form></>}</>;

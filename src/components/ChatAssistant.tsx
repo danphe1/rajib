@@ -3,7 +3,7 @@ import { ArrowUpRight, MessageCircle, RotateCw, Send, X } from 'lucide-react';
 import { detectLanguage, matchReply } from '../../shared/answers';
 import type { Bi, Item, Language, PageView, QuickReply } from '../../shared/types';
 import { useSite } from '../lib/content';
-import { href, navigate } from '../lib/router';
+import { askPassword, href, navigate } from '../lib/router';
 
 type Link = { page: string; title: Bi; url: string };
 type Entry =
@@ -70,7 +70,7 @@ export function ChatAssistant({ onOpenContact }: { onOpenContact: () => void }) 
       : e.reason === 'busy' ? '' : e.reason === 'error' ? t('AI उपलब्ध भएन · साइटको तयारी उत्तर', 'AI was not available · prepared site answer') : t('साइटको तयारी उत्तर', 'Prepared site answer');
 
   return <>
-    <button ref={launcher} className="chat-launcher" aria-expanded={open} aria-controls="rajib-chat" onClick={() => setOpen(!open)}><MessageCircle size={23} aria-hidden="true" /><span>{t('कुरा गरौँ', 'Let’s chat')}</span></button>
+    <button ref={launcher} className="chat-launcher" aria-expanded={open} aria-controls="rajib-chat" onClick={() => (content.locked ? askPassword() : setOpen(!open))}><MessageCircle size={23} aria-hidden="true" /><span>{t('कुरा गरौँ', 'Let’s chat')}</span></button>
     {open && <section id="rajib-chat" className="chat-panel" role="dialog" aria-label={t('राजिव साइट सहायक', 'Rajib site assistant')} onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
       <header><div><strong>{t('राजिव साइट सहायक', 'Rajib site assistant')}</strong><small>{t('प्रोफाइल, संसद् र भक्तपुर–२', 'Profile, Parliament and Bhaktapur–2')}</small></div><button onClick={close} aria-label={t('च्याट बन्द गर्नुहोस्', 'Close chat')}><X size={20} /></button></header>
       <div className="chat-conversation" role="log" aria-live="polite" tabIndex={0}>

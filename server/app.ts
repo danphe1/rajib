@@ -3,7 +3,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { authRoutes, loadUser, sameOrigin, userRoutes } from './auth.ts';
 import { chatRoutes } from './chat.ts';
 import { chatConfigured, checkConfig, config, illustrationConfigured, production } from './config.ts';
-import { contentRoutes, publicContent } from './content.ts';
+import { contentRoutes, homeOnly, publicContent } from './content.ts';
 import type { Db } from './db.ts';
 import { HttpError, wrap } from './http.ts';
 import { mediaRoutes, serveUpload } from './media.ts';
@@ -77,7 +77,8 @@ export function createApp(db: Db, pages: Pages) {
     const page = pageFor(req.path);
     res.set('Cache-Control', admin ? 'no-store' : 'no-cache').type('html');
     if (admin) return res.send(renderHtml(template, { admin }));
-    res.status(page ? 200 : 404).send(renderHtml(template, { page, content: await publicContent(db) }));
+    const content = await publicContent(db);
+    res.status(page ? 200 : 404).send(renderHtml(template, { page, content: res.locals.locked ? homeOnly(content) : content }));
   }));
 
   app.use((err: any, req: Request, res: Response, next: NextFunction) => {

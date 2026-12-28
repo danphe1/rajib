@@ -1,4 +1,4 @@
--- Maintenance page for visitors, with one shared password for a trial view. One row at most.
+-- Leaves only the home page open to visitors, with one shared password for the rest. One row at most.
 CREATE TABLE site_access (
   id boolean PRIMARY KEY DEFAULT true CHECK (id),
   enabled boolean NOT NULL DEFAULT false,

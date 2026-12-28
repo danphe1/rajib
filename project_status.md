@@ -7,7 +7,7 @@ Updated 28 December 2026. Vercel was never completed. The owner chose Hostinger 
 - **Public site**: all seven pages read from the database. Clean addresses (`/agendas`), and old `#agendas` links still open. Approved layout, hero, fonts and colours kept.
 - **Constituency page**: local ward maps (19 wards) with numbers, legend, enlarge, zoom, touch and keyboard; five tabs with sourced facts; gallery.
 - **Admin panel**: content, images, messages, accounts, activity log. Draft, preview, publish, unpublish, archive.
-- **Site protection** (28 December): maintenance page for visitors, shared password for a 7-day trial view, switched on and off by an administrator. Covered by 3 new automated tests (30 in total pass on the built-in database) and checked in a browser.
+- **Site protection** (28 December): only the home page is open to visitors; a shared password opens the rest for 7 days, switched on and off by an administrator. Covered by 3 new automated tests (30 in total pass on the built-in database) and checked in a browser.
 - **Images**: checked uploads, resized copies, originals kept, manual illustrated version with approval, optional automatic conversion.
 - **Chat**: five buttons, prepared answers, optional AI through the server, limits and fallback.
 - **Contact**: messages are stored and shown in the admin inbox.

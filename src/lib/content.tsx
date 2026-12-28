@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Bi, Language, SiteContent } from '../../shared/types';
+import { setLocked } from './router';
 
 const Context = createContext<{ content: SiteContent; language: Language; preview: boolean } | null>(null);
 export function useSite() {
@@ -50,5 +51,6 @@ export function ContentProvider({ language, children }: { language: Language; ch
       ? <><p>{language === 'ne' ? 'सामग्री लोड हुन सकेन।' : 'The content could not be loaded.'}</p><small>{error}</small><button className="reference-button" onClick={load}>{language === 'ne' ? 'फेरि प्रयास गर्नुहोस्' : 'Try again'}</button></>
       : <p>{language === 'ne' ? 'लोड हुँदैछ…' : 'Loading…'}</p>}</div>;
   }
+  setLocked(!!content.locked);
   return <Context.Provider value={{ content, language, preview: wantsPreview }}>{wantsPreview && <div className="preview-bar" role="status">{language === 'ne' ? 'पूर्वावलोकन: अप्रकाशित मस्यौदासहित' : 'Preview: includes unpublished drafts'}</div>}{children}</Context.Provider>;
 }
